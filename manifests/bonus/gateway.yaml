@@ -17,8 +17,6 @@ spec:
       tls:
         mode: Terminate
         certificateRefs:
-          - group: ""
-            kind: Secret
-            name: pma-tls
+          - name: pma-tls
       allowedRoutes:
         namespaces: { from: Same }

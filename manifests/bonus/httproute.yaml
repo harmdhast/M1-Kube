@@ -5,13 +5,9 @@ metadata:
   namespace: database
 spec:
   parentRefs:
-    - group: gateway.networking.k8s.io
-      kind: Gateway
-      name: http-gateway
+    - name: http-gateway
       sectionName: http
-    - group: gateway.networking.k8s.io
-      kind: Gateway
-      name: http-gateway
+    - name: http-gateway
       sectionName: https
   hostnames: ["pma.local"]
   rules:
@@ -20,4 +16,3 @@ spec:
       backendRefs:
         - name: phpmyadmin
           port: 80
-          weight: 1
