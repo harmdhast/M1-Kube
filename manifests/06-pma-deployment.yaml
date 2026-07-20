@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: phpmyadmin
+  namespace: database
+  labels: { app: phpmyadmin, tier: frontend }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: phpmyadmin }
+  template:
+    metadata:
+      labels: { app: phpmyadmin, tier: frontend }
+    spec:
+      containers:
+        - name: phpmyadmin
+          image: phpmyadmin:latest
+          ports:
+            - containerPort: 80
+          envFrom:
+            - configMapRef:
+                name: phpmyadmin-config
+          livenessProbe:
+            httpGet: { path: /, port: 80 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: { path: /, port: 80 }
+            periodSeconds: 5

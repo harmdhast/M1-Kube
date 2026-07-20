@@ -1,0 +1,12 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: gateway-ingress-from-anywhere
+  namespace: database
+spec:
+  podSelector:
+    matchLabels:
+      gateway.networking.k8s.io/gateway-name: http-gateway
+  policyTypes: [Ingress]
+  ingress:
+    - {}

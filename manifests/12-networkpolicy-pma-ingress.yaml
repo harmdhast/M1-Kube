@@ -1,0 +1,11 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: pma-ingress-from-anywhere
+  namespace: database
+spec:
+  podSelector:
+    matchLabels: { app: phpmyadmin }
+  policyTypes: [Ingress]
+  ingress:
+    - {}

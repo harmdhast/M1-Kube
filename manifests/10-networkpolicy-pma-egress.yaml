@@ -1,0 +1,15 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: pma-egress-to-mysql
+  namespace: database
+spec:
+  podSelector:
+    matchLabels: { app: phpmyadmin }
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: { app: mysql }
+      ports:
+        - { protocol: TCP, port: 3306 }
